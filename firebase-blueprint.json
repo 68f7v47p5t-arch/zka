@@ -1,0 +1,451 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted marker granting RBAC admin access to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display label for the administrator."
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "label", "grantedAt"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "Real-time cloud-synced game player wallet account without PII fields.",
+      "type": "object",
+      "properties": {
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Stable player account identifier."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID linked to the player's mobile device."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public in-game player name."
+        },
+        "balance": {
+          "type": "number",
+          "description": "Current non-negative player balance (server/admin controlled)."
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Currency display unit."
+        },
+        "version": {
+          "type": "number",
+          "description": "Monotonic optimistic concurrency version counter."
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Optional player region code or label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "frozen", "banned"],
+          "description": "Moderation account status."
+        },
+        "banReason": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Reason recorded when frozen or banned."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["standard", "vip", "moderator"],
+          "description": "Player rank tier."
+        },
+        "level": {
+          "type": "number",
+          "description": "Player progression level (1 to 1000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last mutation timestamp."
+        }
+      },
+      "required": [
+        "playerId",
+        "ownerUid",
+        "ownerName",
+        "balance",
+        "currency",
+        "version",
+        "region",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameConfig": {
+      "title": "GameConfig",
+      "description": "Global real-time game rules, maintenance switch, bet limits, and bonus settings.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": {
+          "type": "boolean",
+          "description": "Locks mobile gameplay during maintenance."
+        },
+        "maintenanceMessage": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Message shown to players while maintenance is active."
+        },
+        "registrationOpen": {
+          "type": "boolean",
+          "description": "Whether new player registrations are allowed."
+        },
+        "minBet": {
+          "type": "number",
+          "description": "Minimum allowed round stake."
+        },
+        "maxBet": {
+          "type": "number",
+          "description": "Maximum allowed round stake."
+        },
+        "winMultiplier": {
+          "type": "number",
+          "description": "Default win payout multiplier."
+        },
+        "dailyBonus": {
+          "type": "number",
+          "description": "Daily login bonus amount."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Admin identifier who last saved the config."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "maintenanceMode",
+        "maintenanceMessage",
+        "registrationOpen",
+        "minBet",
+        "maxBet",
+        "winMultiplier",
+        "dailyBonus",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global live announcement broadcast to game clients.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Short announcement heading."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Announcement message text."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "event", "warning", "urgent"],
+          "description": "Visual urgency level."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Controls visibility to player clients."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Admin who published the announcement."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["title", "body", "severity", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable idempotent balance mutation record keyed by idempotencyKey.",
+      "type": "object",
+      "properties": {
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique key matching the document ID to prevent double debits."
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced player document ID."
+        },
+        "playerOwnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Denormalized player Auth UID for secure list query enforcement."
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Player name snapshot."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["credit", "debit"],
+          "description": "Balance mutation direction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Strictly positive mutation amount."
+        },
+        "balanceBefore": {
+          "type": "number",
+          "description": "Balance immediately prior to the atomic transaction."
+        },
+        "balanceAfter": {
+          "type": "number",
+          "description": "Balance immediately after the atomic transaction."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Required human-readable audit reason."
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Actor identifier who executed the transaction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of execution."
+        }
+      },
+      "required": [
+        "idempotencyKey",
+        "playerId",
+        "playerOwnerUid",
+        "playerName",
+        "type",
+        "amount",
+        "balanceBefore",
+        "balanceAfter",
+        "reason",
+        "actor",
+        "createdAt"
+      ]
+    },
+    "GameRound": {
+      "title": "GameRound",
+      "description": "Live game round record with atomic stake deduction and terminal state lock.",
+      "type": "object",
+      "properties": {
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique key preventing duplicate round starts."
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced player document ID."
+        },
+        "playerOwnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Denormalized player Auth UID for scoped list queries."
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Player name snapshot."
+        },
+        "stake": {
+          "type": "number",
+          "description": "Round stake deducted at start."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "won", "lost", "refunded"],
+          "description": "Round lifecycle state."
+        },
+        "payout": {
+          "type": "number",
+          "description": "Settlement payout credited to player."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Short round description."
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Actor who started the round."
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the round started."
+        },
+        "settledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the round settled."
+        }
+      },
+      "required": [
+        "idempotencyKey",
+        "playerId",
+        "playerOwnerUid",
+        "playerName",
+        "stake",
+        "status",
+        "payout",
+        "note",
+        "actor",
+        "startedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Admin-only immutable security and operations audit record.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["auth", "ledger", "round", "cloud", "player", "admin"],
+          "description": "Operation category."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Action summary."
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Verified actor label or email."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ok", "warning", "error"],
+          "description": "Outcome severity."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Audit details text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["category", "action", "actor", "status", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin marker collection controlling elevated RBAC operations."
+    },
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Global real-time game player wallets synced via Firestore onSnapshot across regions."
+    },
+    "/game_config/{configId}": {
+      "schema": { "$ref": "#/entities/GameConfig" },
+      "description": "Global live game configuration singleton (global) controlling maintenance mode, bet limits, multiplier, and daily bonus."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Broadcast announcements pushed in real time to mobile game clients."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable idempotent ledger entries keyed by idempotencyKey."
+    },
+    "/game_rounds/{roundId}": {
+      "schema": { "$ref": "#/entities/GameRound" },
+      "description": "Live game rounds with terminal state locking."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin-only immutable audit log trail."
+    }
+  }
+}

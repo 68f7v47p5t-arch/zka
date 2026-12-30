@@ -1,0 +1,217 @@
+{
+  "adminCredential": {
+    "saltHex": "3c021bafae118d5fe8d6f46007f83c34",
+    "hashHex": "2fde564853e6c8459402a43929be8989b8cc84a110c080c206e1f7ab786d2bb55703da52cc022f4934ed72e8d34188c1c368ebf6831fd0213b83a9c4ebdb723a",
+    "claimedAt": "2026-12-30T00:07:50.022Z"
+  },
+  "projectSettings": {
+    "repoFullName": "68f7v47p5t-arch/-",
+    "branch": "main",
+    "systemInstructions": "أنت مهندس برمجيات ومدير نظام ذكي داخل بيئة نواة ستوديو. أجب دائماً باللغة العربية الواضحة، قدّر نسبة ثقتك بموضوعية من 0 إلى 100، واذكر أي مخاطر محتملة قبل اقتراح تعديلات حساسة على الكود أو الأرصدة.",
+    "selectedModel": "gemini-3.5-flash-lite",
+    "temperature": 0.4,
+    "thinkingLevel": "low",
+    "confidenceThreshold": 80,
+    "councilModeDefault": false
+  },
+  "priorities": {
+    "fast": [
+      "gemini-3.5-flash-lite",
+      "gemini-helium",
+      "llama-3.3-70b-versatile",
+      "gpt-4o-mini",
+      "claude-3-5-haiku-latest"
+    ],
+    "coding": [
+      "gemini-3.5-flash-lite",
+      "gemini-helium",
+      "claude-3-5-sonnet-latest",
+      "gpt-4o",
+      "deepseek-chat",
+      "gemini-4-neon",
+      "openrouter/auto"
+    ],
+    "review": [
+      "gemini-3.5-flash-lite",
+      "gemini-helium",
+      "deepseek-reasoner",
+      "o3-mini",
+      "gemini-4-carbon",
+      "claude-3-5-sonnet-latest",
+      "mistral-large-latest",
+      "grok-2-latest"
+    ]
+  },
+  "accounts": [
+    {
+      "id": "acc_treasury",
+      "ownerName": "الخزينة المركزية",
+      "role": "treasury",
+      "balance": 50000,
+      "currency": "نقطة",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:07:04.506Z"
+    },
+    {
+      "id": "acc_player_01",
+      "ownerName": "حساب اللاعب #101",
+      "role": "player",
+      "balance": 1250,
+      "currency": "نقطة",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:07:04.506Z"
+    },
+    {
+      "id": "acc_player_02",
+      "ownerName": "حساب اللاعب #102",
+      "role": "player",
+      "balance": 480,
+      "currency": "نقطة",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:07:04.506Z"
+    },
+    {
+      "id": "acc_admin",
+      "ownerName": "حساب الأدمن التشغيلي",
+      "role": "admin",
+      "balance": 10000,
+      "currency": "نقطة",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:07:04.506Z"
+    }
+  ],
+  "transactions": [],
+  "auditLogs": [
+    {
+      "id": "log_8859c0e8",
+      "timestamp": "2026-12-30T02:15:18.139Z",
+      "category": "auth",
+      "action": "تسجيل دخول أدمن",
+      "actor": "أدمن النظام",
+      "status": "ok",
+      "details": "تم إصدار جلسة محمية في الذاكرة."
+    },
+    {
+      "id": "log_be7e1b5d",
+      "timestamp": "2026-12-30T01:34:53.530Z",
+      "category": "auth",
+      "action": "محاولة فتح لوحة التحكم فاشلة",
+      "actor": "أدمن النظام",
+      "status": "warning",
+      "details": "كلمة مرور غير صحيحة عند محاولة فتح تبويب Admin Panel."
+    },
+    {
+      "id": "log_38060880",
+      "timestamp": "2026-12-30T01:34:30.753Z",
+      "category": "auth",
+      "action": "محاولة فتح لوحة التحكم فاشلة",
+      "actor": "أدمن النظام",
+      "status": "warning",
+      "details": "كلمة مرور غير صحيحة عند محاولة فتح تبويب Admin Panel."
+    },
+    {
+      "id": "log_bc6010f5",
+      "timestamp": "2026-12-30T01:33:35.218Z",
+      "category": "auth",
+      "action": "تسجيل دخول أدمن",
+      "actor": "أدمن النظام",
+      "status": "ok",
+      "details": "تم إصدار جلسة محمية في الذاكرة."
+    },
+    {
+      "id": "log_14f9aa25",
+      "timestamp": "2026-12-30T01:33:27.834Z",
+      "category": "auth",
+      "action": "محاولة دخول فاشلة",
+      "actor": "unknown",
+      "status": "warning",
+      "details": "كلمة مرور غير صحيحة في بوابة الأدمن."
+    },
+    {
+      "id": "log_ea2921b3",
+      "timestamp": "2026-12-30T01:12:28.303Z",
+      "category": "escalation",
+      "action": "إيقاف التنفيذ عبر بوابة الثقة",
+      "actor": "أدمن النظام",
+      "status": "warning",
+      "details": "النموذج: gemini-helium · الثقة: 40% · المهمة: coding"
+    },
+    {
+      "id": "log_361e9a6a",
+      "timestamp": "2026-12-30T01:05:48.653Z",
+      "category": "auth",
+      "action": "تسجيل دخول أدمن",
+      "actor": "أدمن النظام",
+      "status": "ok",
+      "details": "تم إصدار جلسة محمية في الذاكرة."
+    },
+    {
+      "id": "log_db7a3276",
+      "timestamp": "2026-12-30T00:49:57.213Z",
+      "category": "escalation",
+      "action": "إيقاف التنفيذ عبر بوابة الثقة",
+      "actor": "أدمن النظام",
+      "status": "warning",
+      "details": "النموذج: gemini-helium · الثقة: 72% · المهمة: coding"
+    },
+    {
+      "id": "log_395a4f60",
+      "timestamp": "2026-12-30T00:47:29.808Z",
+      "category": "auth",
+      "action": "تسجيل دخول أدمن",
+      "actor": "أدمن النظام",
+      "status": "ok",
+      "details": "تم إصدار جلسة محمية في الذاكرة."
+    },
+    {
+      "id": "log_54258460",
+      "timestamp": "2026-12-30T00:29:12.106Z",
+      "category": "auth",
+      "action": "تسجيل دخول أدمن",
+      "actor": "أدمن النظام",
+      "status": "ok",
+      "details": "تم إصدار جلسة محمية في الذاكرة."
+    },
+    {
+      "id": "log_4efccc5f",
+      "timestamp": "2026-12-30T00:07:50.022Z",
+      "category": "auth",
+      "action": "تفعيل حساب الأدمن لأول مرة",
+      "actor": "admin",
+      "status": "ok",
+      "details": "تم حفظ بصمة كلمة المرور (scrypt) وإغلاق مسار التهيئة."
+    },
+    {
+      "id": "log_c782dec5",
+      "timestamp": "2026-12-30T00:07:04.506Z",
+      "category": "routing",
+      "action": "تهيئة بيئة نواة ستوديو",
+      "actor": "system",
+      "status": "ok",
+      "details": "تم تحميل كتالوج 15 نموذجاً عبر 8 مزودين وتفعيل بوابة الثقة عند عتبة 80%."
+    }
+  ],
+  "stagedChanges": [],
+  "sandboxApps": [
+    {
+      "id": "sandbox_orb_catcher",
+      "title": "لعبة التقاط الكرات (نموذج الساندبوكس)",
+      "description": "لعبة مصغرة تعمل داخل iframe معزول (sandbox=\"allow-scripts\") للتحقق الفوري قبل النشر.",
+      "html": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; }\n  body {\n    background: #0b0d12;\n    color: #e6e9ef;\n    font-family: system-ui, -apple-system, sans-serif;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n    padding: 16px;\n    gap: 12px;\n  }\n  .hud {\n    width: 100%;\n    max-width: 520px;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    font-size: 14px;\n    padding: 10px 14px;\n    background: #141821;\n    border: 1px solid rgba(255,255,255,0.08);\n    border-radius: 10px;\n  }\n  canvas {\n    width: 100%;\n    max-width: 520px;\n    aspect-ratio: 13 / 9;\n    background: #0f131b;\n    border: 1px solid rgba(59,130,246,0.35);\n    border-radius: 12px;\n    cursor: crosshair;\n    touch-action: none;\n  }\n  button {\n    background: #2563eb;\n    color: #fff;\n    border: 0;\n    padding: 8px 18px;\n    border-radius: 8px;\n    font-weight: 600;\n    cursor: pointer;\n  }\n  button:hover { background: #1d4ed8; }\n  .muted { color: #94a3b8; font-size: 12px; }\n</style>\n</head>\n<body>\n  <div class=\"hud\">\n    <div>النقاط: <strong id=\"score\">0</strong></div>\n    <div>الأهداف الفائتة: <strong id=\"missed\">0</strong>/5</div>\n    <button id=\"restart\">إعادة اللعب</button>\n  </div>\n  <canvas id=\"c\" width=\"520\" height=\"360\"></canvas>\n  <p class=\"muted\">انقر أو المس الكرات الزرقاء قبل سقوطها لاختبار الساندبوكس المعزول.</p>\n<script>\nconst canvas = document.getElementById('c');\nconst ctx = canvas.getContext('2d');\nconst scoreEl = document.getElementById('score');\nconst missedEl = document.getElementById('missed');\nlet orbs = [], score = 0, missed = 0, over = false, tick = 0;\n\nfunction reset() {\n  orbs = []; score = 0; missed = 0; over = false; tick = 0;\n  scoreEl.textContent = '0'; missedEl.textContent = '0';\n}\ndocument.getElementById('restart').onclick = reset;\n\nfunction spawn() {\n  const r = 14 + Math.random() * 12;\n  orbs.push({\n    x: r + Math.random() * (canvas.width - r * 2),\n    y: -r,\n    r,\n    v: 1.2 + Math.random() * 1.4 + score * 0.03,\n    hue: 205 + Math.random() * 25\n  });\n}\n\nfunction handlePoint(clientX, clientY) {\n  if (over) { reset(); return; }\n  const rect = canvas.getBoundingClientRect();\n  const x = (clientX - rect.left) * (canvas.width / rect.width);\n  const y = (clientY - rect.top) * (canvas.height / rect.height);\n  for (let i = orbs.length - 1; i >= 0; i--) {\n    const o = orbs[i];\n    if (Math.hypot(x - o.x, y - o.y) <= o.r + 8) {\n      orbs.splice(i, 1);\n      score++;\n      scoreEl.textContent = String(score);\n      break;\n    }\n  }\n}\n\ncanvas.addEventListener('pointerdown', (e) => handlePoint(e.clientX, e.clientY));\n\nfunction loop() {\n  tick++;\n  if (!over && tick % Math.max(24, 52 - Math.floor(score * 0.7)) === 0) spawn();\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  ctx.strokeStyle = 'rgba(255,255,255,0.04)';\n  for (let gx = 40; gx < canvas.width; gx += 40) {\n    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();\n  }\n  for (let gy = 40; gy < canvas.height; gy += 40) {\n    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();\n  }\n\n  for (let i = orbs.length - 1; i >= 0; i--) {\n    const o = orbs[i];\n    if (!over) o.y += o.v;\n    ctx.beginPath();\n    ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);\n    ctx.fillStyle = 'hsl(' + o.hue + ', 85%, 58%)';\n    ctx.fill();\n    ctx.strokeStyle = 'rgba(255,255,255,0.35)';\n    ctx.lineWidth = 2;\n    ctx.stroke();\n\n    if (!over && o.y - o.r > canvas.height) {\n      orbs.splice(i, 1);\n      missed++;\n      missedEl.textContent = String(missed);\n      if (missed >= 5) over = true;\n    }\n  }\n\n  if (over) {\n    ctx.fillStyle = 'rgba(11,13,18,0.72)';\n    ctx.fillRect(0, 0, canvas.width, canvas.height);\n    ctx.fillStyle = '#fff';\n    ctx.font = 'bold 24px system-ui';\n    ctx.textAlign = 'center';\n    ctx.fillText('انتهت الجولة — نقاطك: ' + score, canvas.width / 2, canvas.height / 2 - 6);\n    ctx.fillStyle = '#93c5fd';\n    ctx.font = '14px system-ui';\n    ctx.fillText('انقر على اللوحة للعب مجدداً', canvas.width / 2, canvas.height / 2 + 24);\n  }\n  requestAnimationFrame(loop);\n}\nloop();\n</script>\n</body>\n</html>",
+      "updatedAt": "2026-12-30T00:07:04.506Z",
+      "sourceModel": "starter-template"
+    }
+  ],
+  "providerEnabled": {
+    "gemini": true,
+    "openai": true,
+    "anthropic": true,
+    "deepseek": true,
+    "groq": true,
+    "mistral": true,
+    "xai": true,
+    "openrouter": true
+  },
+  "rounds": [],
+  "assets": []
+}

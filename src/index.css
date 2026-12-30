@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --studio-bg: #131314;
+    --studio-surface: #1e1f20;
+    --studio-surface-hover: #282a2c;
+    --studio-surface-elevated: #282a2c;
+    --studio-border: #2e3033;
+    --studio-border-strong: #3c4043;
+    --studio-text: #e3e3e3;
+    --studio-text-muted: #9aa0a6;
+    --studio-accent: #8ab4f8;
+    --studio-accent-strong: #1a73e8;
+    --studio-accent-soft: #1b2a41;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3c4043 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #3c4043;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "نواة ستوديو",
+  "description": "بيئة تطوير وإدارة متكاملة بالذكاء الاصطناعي باللغة العربية مع راوتر متعدد النماذج، بوابة ثقة، ربط GitHub، وساندبوكس معزول.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

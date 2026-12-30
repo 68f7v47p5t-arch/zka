@@ -1,0 +1,442 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Security Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'ahmedhussam077@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNonNegNumber(val, maxVal) {
+      return val is number && val >= 0 && val <= maxVal;
+    }
+
+    function isPosNumber(val, maxVal) {
+      return val is number && val > 0 && val <= maxVal;
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'label', 'grantedAt'])
+        && data.keys().hasOnly(['uid', 'label', 'grantedAt'])
+        && isValidId(data.uid)
+        && isValidString(data.label, 1, 80)
+        && data.grantedAt is timestamp;
+    }
+
+    function isValidPlayer(data) {
+      return data.keys().hasAll([
+          'playerId',
+          'ownerUid',
+          'ownerName',
+          'balance',
+          'currency',
+          'version',
+          'region',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'playerId',
+          'ownerUid',
+          'ownerName',
+          'balance',
+          'currency',
+          'version',
+          'region',
+          'status',
+          'banReason',
+          'tier',
+          'level',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.playerId)
+        && isValidId(data.ownerUid)
+        && isValidString(data.ownerName, 1, 80)
+        && isNonNegNumber(data.balance, 1000000000)
+        && isValidString(data.currency, 1, 24)
+        && data.version is int && data.version >= 1 && data.version <= 1000000000
+        && isValidString(data.region, 0, 64)
+        && (!('status' in data) || data.status == 'active' || data.status == 'frozen' || data.status == 'banned')
+        && (!('banReason' in data) || isValidString(data.banReason, 0, 240))
+        && (!('tier' in data) || data.tier == 'standard' || data.tier == 'vip' || data.tier == 'moderator')
+        && (!('level' in data) || (data.level is int && data.level >= 1 && data.level <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameConfig(data) {
+      return data.keys().hasAll([
+          'maintenanceMode',
+          'maintenanceMessage',
+          'registrationOpen',
+          'minBet',
+          'maxBet',
+          'winMultiplier',
+          'dailyBonus',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'maintenanceMode',
+          'maintenanceMessage',
+          'registrationOpen',
+          'minBet',
+          'maxBet',
+          'winMultiplier',
+          'dailyBonus',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.maintenanceMode is bool
+        && isValidString(data.maintenanceMessage, 0, 240)
+        && data.registrationOpen is bool
+        && isNonNegNumber(data.minBet, 1000000)
+        && isPosNumber(data.maxBet, 10000000)
+        && data.maxBet >= data.minBet
+        && isPosNumber(data.winMultiplier, 100)
+        && data.winMultiplier >= 1
+        && isNonNegNumber(data.dailyBonus, 100000)
+        && isValidString(data.updatedBy, 1, 120)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll([
+          'title',
+          'body',
+          'severity',
+          'active',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'body',
+          'severity',
+          'active',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidString(data.title, 1, 100)
+        && isValidString(data.body, 1, 400)
+        && (data.severity == 'info' || data.severity == 'event' || data.severity == 'warning' || data.severity == 'urgent')
+        && data.active is bool
+        && isValidString(data.createdBy, 1, 120)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+          'idempotencyKey',
+          'playerId',
+          'playerOwnerUid',
+          'playerName',
+          'type',
+          'amount',
+          'balanceBefore',
+          'balanceAfter',
+          'reason',
+          'actor',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'idempotencyKey',
+          'playerId',
+          'playerOwnerUid',
+          'playerName',
+          'type',
+          'amount',
+          'balanceBefore',
+          'balanceAfter',
+          'reason',
+          'actor',
+          'createdAt'
+        ])
+        && isValidId(data.idempotencyKey)
+        && isValidId(data.playerId)
+        && isValidId(data.playerOwnerUid)
+        && isValidString(data.playerName, 1, 80)
+        && (data.type == 'credit' || data.type == 'debit')
+        && isPosNumber(data.amount, 1000000)
+        && isNonNegNumber(data.balanceBefore, 1000000000)
+        && isNonNegNumber(data.balanceAfter, 1000000000)
+        && isValidString(data.reason, 1, 240)
+        && isValidString(data.actor, 1, 120)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRound(data) {
+      return data.keys().hasAll([
+          'idempotencyKey',
+          'playerId',
+          'playerOwnerUid',
+          'playerName',
+          'stake',
+          'status',
+          'payout',
+          'note',
+          'actor',
+          'startedAt'
+        ])
+        && data.keys().hasOnly([
+          'idempotencyKey',
+          'playerId',
+          'playerOwnerUid',
+          'playerName',
+          'stake',
+          'status',
+          'payout',
+          'note',
+          'actor',
+          'startedAt',
+          'settledAt'
+        ])
+        && isValidId(data.idempotencyKey)
+        && isValidId(data.playerId)
+        && isValidId(data.playerOwnerUid)
+        && isValidString(data.playerName, 1, 80)
+        && isPosNumber(data.stake, 1000000)
+        && (data.status == 'active' || data.status == 'won' || data.status == 'lost' || data.status == 'refunded')
+        && isNonNegNumber(data.payout, 2000000)
+        && isValidString(data.note, 0, 200)
+        && isValidString(data.actor, 1, 120)
+        && data.startedAt is timestamp
+        && (!('settledAt' in data) || data.settledAt is timestamp);
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['category', 'action', 'actor', 'status', 'details', 'createdAt'])
+        && data.keys().hasOnly(['category', 'action', 'actor', 'status', 'details', 'createdAt'])
+        && (
+          data.category == 'auth' ||
+          data.category == 'ledger' ||
+          data.category == 'round' ||
+          data.category == 'cloud' ||
+          data.category == 'player' ||
+          data.category == 'admin'
+        )
+        && isValidString(data.action, 1, 120)
+        && isValidString(data.actor, 1, 120)
+        && (data.status == 'ok' || data.status == 'warning' || data.status == 'error')
+        && isValidString(data.details, 1, 400)
+        && data.createdAt is timestamp;
+    }
+
+    // ---------- Connection Ping ----------
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow write: if false;
+    }
+
+    // ---------- Trusted Admins RBAC Markers ----------
+    match /admins/{adminUid} {
+      allow get: if isVerified() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminUid)
+        && isValidAdminMarker(incoming())
+        && incoming().uid == adminUid
+        && incoming().grantedAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid) && adminUid != request.auth.uid;
+    }
+
+    // ---------- Global Live Game Configuration ----------
+    match /game_config/{configId} {
+      allow get: if isVerified() && configId == 'global';
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && configId == 'global'
+        && isValidGameConfig(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // ---------- Live Broadcast Announcements ----------
+    match /announcements/{announcementId} {
+      allow get: if isVerified()
+        && isValidId(announcementId)
+        && (existing().active == true || isAdmin());
+
+      allow list: if isVerified()
+        && (resource.data.active == true || isAdmin());
+
+      allow create: if isAdmin()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'severity', 'active', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(announcementId);
+    }
+
+    // ---------- Real-Time Player Wallets (Cross-Region Sync) ----------
+    match /players/{playerId} {
+      allow get: if isVerified()
+        && isValidId(playerId)
+        && (existing().ownerUid == request.auth.uid || isAdmin());
+
+      allow list: if isVerified()
+        && (resource.data.ownerUid == request.auth.uid || isAdmin());
+
+      allow create: if isAdmin()
+        && isValidId(playerId)
+        && isValidPlayer(incoming())
+        && incoming().playerId == playerId
+        && incoming().version == 1
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(playerId)
+        && isValidPlayer(incoming())
+        && incoming().playerId == existing().playerId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Atomic balance adjustment
+          (
+            incoming().version == existing().version + 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['balance', 'version', 'updatedAt'])
+          ) ||
+          // Action 2: Moderation status / ban / freeze update
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'banReason', 'updatedAt'])
+          ) ||
+          // Action 3: Profile, rank tier, progression level & region update
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['ownerName', 'region', 'tier', 'level', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- Immutable Atomic Ledger Transactions ----------
+    match /transactions/{txId} {
+      allow get: if isVerified()
+        && isValidId(txId)
+        && (existing().playerOwnerUid == request.auth.uid || isAdmin());
+
+      allow list: if isVerified()
+        && (resource.data.playerOwnerUid == request.auth.uid || isAdmin());
+
+      allow create: if isAdmin()
+        && isValidId(txId)
+        && isValidTransaction(incoming())
+        && incoming().idempotencyKey == txId
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/players/$(incoming().playerId))
+        && get(/databases/$(database)/documents/players/$(incoming().playerId)).data.ownerUid == incoming().playerOwnerUid
+        && get(/databases/$(database)/documents/players/$(incoming().playerId)).data.balance == incoming().balanceBefore
+        && (
+          (incoming().type == 'credit' && incoming().balanceAfter == incoming().balanceBefore + incoming().amount) ||
+          (incoming().type == 'debit' && incoming().balanceBefore >= incoming().amount && incoming().balanceAfter == incoming().balanceBefore - incoming().amount)
+        )
+        && getAfter(/databases/$(database)/documents/players/$(incoming().playerId)).data.balance == incoming().balanceAfter;
+
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ---------- Live Game Rounds (Terminal State Locked) ----------
+    match /game_rounds/{roundId} {
+      allow get: if isVerified()
+        && isValidId(roundId)
+        && (existing().playerOwnerUid == request.auth.uid || isAdmin());
+
+      allow list: if isVerified()
+        && (resource.data.playerOwnerUid == request.auth.uid || isAdmin());
+
+      allow create: if isAdmin()
+        && isValidId(roundId)
+        && isValidRound(incoming())
+        && incoming().idempotencyKey == roundId
+        && incoming().status == 'active'
+        && incoming().payout == 0
+        && incoming().startedAt == request.time
+        && !('settledAt' in incoming())
+        && exists(/databases/$(database)/documents/players/$(incoming().playerId))
+        && get(/databases/$(database)/documents/players/$(incoming().playerId)).data.ownerUid == incoming().playerOwnerUid;
+
+      allow update: if isAdmin()
+        && isValidId(roundId)
+        && isValidRound(incoming())
+        && existing().status == 'active'
+        && incoming().idempotencyKey == existing().idempotencyKey
+        && incoming().playerId == existing().playerId
+        && incoming().playerOwnerUid == existing().playerOwnerUid
+        && incoming().stake == existing().stake
+        && incoming().startedAt == existing().startedAt
+        && incoming().settledAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'payout', 'note', 'settledAt'])
+        && (
+          (incoming().status == 'won' && incoming().payout >= 0) ||
+          (incoming().status == 'lost' && incoming().payout == 0) ||
+          (incoming().status == 'refunded' && incoming().payout == existing().stake)
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- Admin-Only Immutable Audit Logs ----------
+    match /audit_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidAuditLog(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
